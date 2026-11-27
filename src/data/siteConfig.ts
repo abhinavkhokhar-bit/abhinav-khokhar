@@ -19,7 +19,7 @@ export const siteConfig: SiteConfig = {
   supportingIdentity: "AI · SOFTWARE · PRODUCTS · STARTUPS · IDEAS",
   bio: "I am a BTech CSE student specializing in AI/ML, interested in building software, experimenting with AI, understanding products and businesses, and exploring ideas across technology and the wider world.",
   socials: {
-    github: "https://github.com/abhinavkhokhar",
+    github: "https://github.com/abhinavkhokhar-bit",
     linkedin: "https://linkedin.com/in/abhinavkhokhar",
     email: "abhinavkhokhar.work@gmail.com",
   },

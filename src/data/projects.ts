@@ -33,7 +33,7 @@ export const projects: Project[] = [
       "Exploration of scheduling heuristics and conflict-detection concepts to assist dispatch decisions.",
       "Visual schematic concepts for tracking train positions, block occupancy, and corridor headway."
     ],
-    githubUrl: "https://github.com/abhinavkhokhar",
+    githubUrl: "https://github.com/abhinavkhokhar-bit",
     previewType: "railway"
   },
   {
@@ -56,7 +56,7 @@ export const projects: Project[] = [
       "Interface experiments for visualizing 3D mathematical concepts and coordinate projections.",
       "Exploration of sketch recognition heuristics to translate user inputs into clean geometric primitives."
     ],
-    githubUrl: "https://github.com/abhinavkhokhar",
+    githubUrl: "https://github.com/abhinavkhokhar-bit",
     previewType: "geometry"
   },
   {
@@ -81,7 +81,7 @@ export const projects: Project[] = [
       "System for linking ideas, tracking decision rationales, and reviewing long-term goals.",
       "Exploration of AI-assisted organization to retrieve relevant previous context while working."
     ],
-    githubUrl: "https://github.com/abhinavkhokhar",
+    githubUrl: "https://github.com/abhinavkhokhar-bit",
     previewType: "knowledge"
   }
 ];

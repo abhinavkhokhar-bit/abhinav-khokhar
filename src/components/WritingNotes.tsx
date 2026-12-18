@@ -1,88 +1,87 @@
 import React, { useState } from 'react';
 import { writingEntries, type WritingEntry } from '../data/writing';
-import { ArrowRight, BookOpen, Clock, X } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { ArrowRight, Clock, X } from 'lucide-react';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 
 export const WritingNotes: React.FC = () => {
   const [activeNote, setActiveNote] = useState<WritingEntry | null>(null);
+  const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section id="writing" className="py-24 sm:py-32 px-4 sm:px-6 lg:px-8 bg-transparent relative border-t border-white/[0.06]">
-      <div className="max-w-7xl mx-auto">
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 pb-8 border-b border-white/[0.08]">
+    <section id="writing" className="py-28 sm:py-40 px-4 sm:px-6 lg:px-8 bg-transparent relative">
+      <div className="max-w-5xl mx-auto">
+        {/* Section Header: Open Literary Header */}
+        <motion.div
+          initial={shouldReduceMotion ? undefined : { opacity: 0, y: 16 }}
+          whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-40px' }}
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          className="flex flex-col md:flex-row md:items-end justify-between mb-16 pb-8 border-b border-white/[0.08]"
+        >
           <div>
             <div className="flex items-center gap-2 mb-3">
-              <span className="w-1.5 h-1.5 rounded-full bg-cobalt" />
-              <span className="text-xs font-mono tracking-widest text-[#9299A8] uppercase">DISPATCHES &amp; ESSAYS</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-cobalt shadow-[0_0_6px_rgba(37,99,235,0.6)]" />
+              <span className="text-xs font-mono tracking-widest text-[#9299A8] uppercase">
+                DISPATCHES &amp; ESSAYS // INDEX
+              </span>
             </div>
             <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white font-sans uppercase">
               WRITING / NOTES
             </h2>
           </div>
           <p className="mt-4 md:mt-0 text-base sm:text-lg text-[#9299A8] max-w-md font-sans">
-            Notes, observations, and dispatches across software, AI, and cross-domain ideas.
+            Notes and technical write-ups on AI systems, backend architecture, and financial technology.
           </p>
-        </div>
+        </motion.div>
 
-        {/* Writing Entry Index */}
-        <div className="divide-y divide-white/[0.08]">
+        {/* Book-like Editorial Register: Pure Typography on Dark Page (No Card Boxes) */}
+        <div className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
           {writingEntries.map((entry, index) => (
             <motion.article
               key={entry.id}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.08 }}
+              initial={shouldReduceMotion ? undefined : { opacity: 0, y: 16 }}
+              whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-30px' }}
+              transition={{ duration: 0.45, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
               onClick={() => setActiveNote(entry)}
-              className="py-8 sm:py-10 group cursor-pointer transition-all duration-300 hover:bg-white/[0.015] px-4 -mx-4 rounded-xl flex flex-col md:flex-row md:items-center justify-between gap-6"
+              className="py-12 sm:py-14 group cursor-pointer transition-opacity duration-200 hover:opacity-85 flex flex-col md:flex-row md:items-start justify-between gap-8"
             >
               <div className="max-w-3xl">
-                {/* Meta header */}
-                <div className="flex items-center gap-3 text-xs font-mono text-white/50 mb-2.5">
-                  <span className="text-cobalt-electric uppercase tracking-wider">{entry.category}</span>
-                  <span>/</span>
-                  <span className="px-2 py-0.5 rounded bg-white/[0.04] text-[11px] text-white/70 border border-white/10">
+                {/* Meta Header */}
+                <div className="flex items-center gap-3 text-xs font-mono text-white/40 mb-3">
+                  <span className="text-cobalt-electric uppercase tracking-wider font-semibold">
+                    0{index + 1} // {entry.category}
+                  </span>
+                  <span>—</span>
+                  <span className="text-[#9299A8] uppercase">
                     {entry.status}
                   </span>
                 </div>
 
                 {/* Title */}
-                <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight group-hover:text-white transition-colors mb-2">
+                <h3 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight group-hover:text-white transition-colors mb-4">
                   {entry.title}
                 </h3>
 
-                {/* Summary */}
-                <p className="text-sm text-white/70 font-sans leading-relaxed">
+                {/* Summary in comfortable book line-height */}
+                <p className="text-base sm:text-lg text-white/70 font-sans leading-relaxed">
                   {entry.summary}
                 </p>
               </div>
 
               {/* Action */}
-              <div className="flex items-center gap-2 text-xs font-mono text-white/60 group-hover:text-white transition-colors flex-shrink-0">
-                <span className="uppercase tracking-wider">View Topic</span>
-                <div className="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center group-hover:border-cobalt group-hover:bg-cobalt/10 transition-all">
-                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 text-cobalt group-hover:text-amber transition-colors" />
-                </div>
+              <div className="flex items-center gap-2.5 text-xs font-mono text-white/45 group-hover:text-white transition-colors flex-shrink-0 pt-2">
+                <span className="uppercase tracking-wider">Read Outline</span>
+                <ArrowRight className="w-3.5 h-3.5 text-cobalt-electric group-hover:text-amber group-hover:translate-x-1 transition-all" />
               </div>
             </motion.article>
           ))}
         </div>
 
-        {/* Future-Ready Architecture Box */}
-        <div className="mt-12 p-6 rounded-2xl liquid-glass border border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <BookOpen className="w-5 h-5 text-cobalt-electric" />
-            <div>
-              <div className="text-sm font-semibold text-white">Notes &amp; Essays in Progress</div>
-              <div className="text-xs text-white/50 font-sans">
-                Full technical notes and essays will be published here as they are completed.
-              </div>
-            </div>
-          </div>
-          <span className="text-xs font-mono text-white/40 uppercase tracking-wider">
-            ARCHIVE IN PROGRESS
-          </span>
+        {/* Quiet Literary Colophon Note (Pure Text, No Container Box) */}
+        <div className="mt-14 pt-6 border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono text-white/35">
+          <span>ARCHIVE IN PROGRESS // ESSAYS ARE COMPILED FROM ONGOING CODE REVISIONS.</span>
+          <span className="text-cobalt-electric">INDEX V1.0</span>
         </div>
       </div>
 
@@ -93,7 +92,7 @@ export const WritingNotes: React.FC = () => {
             role="dialog"
             aria-modal="true"
             aria-labelledby="modal-note-title"
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 lg:p-8 bg-[#050505]/85 backdrop-blur-md"
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 lg:p-8 bg-[#050505]/90 backdrop-blur-md"
             onClick={() => setActiveNote(null)}
           >
             <div

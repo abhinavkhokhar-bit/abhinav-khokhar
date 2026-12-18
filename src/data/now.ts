@@ -19,51 +19,60 @@ export const nowData: NowData = {
     title: "BUILDING",
     items: [
       {
-        title: "AutoBlock AI Concept",
-        description: "Developing operational and scheduling concepts for railway block planning and dispatch decision support."
+        title: "FinSight AI & Database-First Systems",
+        description:
+          "Refining hybrid SQL + native vector search architectures after placing 7th out of 5,200+ registrations at IBM Db2Hack 2026.",
       },
       {
-        title: "MathMesh Interactive Experiments",
-        description: "Experimenting with mathematical canvas interactions, visual geometry, and 3D spatial concepts."
+        title: "AuditPilot & Real Estate Copilot",
+        description:
+          "Preparing production deployments with strict SSRF boundaries, PostgreSQL RLS, and deterministic fallbacks.",
       },
       {
-        title: "Personal Knowledge Systems",
-        description: "Structuring personal workflows for organizing notes, resources, ideas, and decisions."
-      }
-    ]
+        title: "HackForge AI & RelayPoint",
+        description:
+          "Hardening Rust/Axum domain engines, Linux CI pipelines, and evidence-grounded developer tools.",
+      },
+    ],
   },
   learning: {
     title: "LEARNING",
     items: [
       {
-        title: "Software & AI Foundations",
-        description: "Deepening practical understanding of software architecture, applied AI, and systems engineering."
+        title: "B.Tech CSE (AI/ML) Foundations",
+        description:
+          "Building core computer science rigor in algorithms, data structures, linear algebra, and systems programming.",
       },
       {
-        title: "Interface Design & Ergonomics",
-        description: "Studying how thoughtful interface patterns make complex technical tools more intuitive to operate."
+        title: "Database Internals & Multi-Tenancy",
+        description:
+          "Studying PostgreSQL Row-Level Security, IBM Db2 vector indexing, and transaction-safe backend design.",
       },
       {
-        title: "System Constraints & Optimization",
-        description: "Exploring algorithmic approaches to constraint satisfaction and real-world operational problems."
-      }
-    ]
+        title: "Memory-Safe Backend Engineering",
+        description:
+          "Practicing Rust with Axum and SQLx alongside Python FastAPI services for reliable API boundaries.",
+      },
+    ],
   },
   exploring: {
     title: "EXPLORING",
     items: [
       {
-        title: "Interdisciplinary Connections",
-        description: "Connecting ideas across history, psychology, finance, geopolitics, and technology to better understand complex systems."
+        title: "Deterministic Grounding for AI",
+        description:
+          "Designing architectures where LLMs synthesize context while SQL, schemas, and verifiers enforce correctness.",
       },
       {
-        title: "Emerging AI Interaction Patterns",
-        description: "Observing how AI capabilities reshape software development workflows and user experience."
+        title: "FinTech Infrastructure",
+        description:
+          "Studying ledger reconciliation, auditability, and low-latency financial data pipelines.",
       },
       {
-        title: "Products, Startups & Incentives",
-        description: "Studying market incentives, capital allocation, and what makes software products durable over time."
-      }
-    ]
-  }
+        title: "Building & Monetizing AI Products",
+        description:
+          "Exploring how to turn focused software solutions into sustainable, value-creating technology businesses.",
+      },
+    ],
+  },
 };

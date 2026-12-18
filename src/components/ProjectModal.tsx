@@ -64,20 +64,40 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
           <ProjectGraphic type={project.previewType} />
         </div>
 
-        {/* Focus Areas */}
+        {/* Technologies */}
         <div className="mb-6">
           <div className="text-xs font-mono text-white/40 uppercase tracking-wider mb-2">
-            Focus Areas
+            Technologies
           </div>
           <div className="flex flex-wrap gap-1.5">
-            {project.focusAreas.map((area) => (
+            {project.technologies.map((tech) => (
               <span
-                key={area}
+                key={tech}
                 className="px-2.5 py-1 rounded-md text-xs font-mono bg-white/[0.04] text-white/80 border border-white/10"
               >
-                {area}
+                {tech}
               </span>
             ))}
+          </div>
+        </div>
+
+        {/* Contribution & Verified Status */}
+        <div className="mb-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="p-3.5 rounded-xl bg-white/[0.02] border border-white/[0.07]">
+            <div className="text-[11px] font-mono uppercase tracking-wider text-white/45 mb-1">
+              My Contribution
+            </div>
+            <p className="text-xs sm:text-sm text-white/80 font-sans leading-relaxed">
+              {project.contribution}
+            </p>
+          </div>
+          <div className="p-3.5 rounded-xl bg-white/[0.02] border border-white/[0.07]">
+            <div className="text-[11px] font-mono uppercase tracking-wider text-white/45 mb-1">
+              Verified Status
+            </div>
+            <p className="text-xs sm:text-sm text-cobalt-electric font-mono leading-relaxed">
+              {project.status}
+            </p>
           </div>
         </div>
 
@@ -107,29 +127,34 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
         </div>
 
         {/* Footer Actions */}
-        <div className="flex items-center justify-end gap-3 pt-5 border-t border-white/10">
-          {project.githubUrl && (
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/15 text-white text-xs font-medium flex items-center gap-2 border border-white/10 transition-colors"
-            >
-              <GithubIcon className="w-3.5 h-3.5" />
-              <span>Source Code</span>
-            </a>
-          )}
-          {project.liveUrl && (
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-4 py-2 rounded-lg bg-cobalt hover:bg-cobalt-deep text-white text-xs font-medium flex items-center gap-2 transition-colors shadow-[0_0_15px_rgba(37,99,235,0.3)]"
-            >
-              <ExternalLink className="w-3.5 h-3.5" />
-              <span>Demo</span>
-            </a>
-          )}
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-5 border-t border-white/10">
+          <span className="text-xs font-mono text-white/45">
+            {project.status}
+          </span>
+          <div className="flex items-center gap-3">
+            {project.githubUrl && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/15 text-white text-xs font-medium flex items-center gap-2 border border-white/10 transition-colors"
+              >
+                <GithubIcon className="w-3.5 h-3.5" />
+                <span>Source Code</span>
+              </a>
+            )}
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-4 py-2 rounded-lg bg-cobalt hover:bg-cobalt-deep text-white text-xs font-medium flex items-center gap-2 transition-colors shadow-[0_0_15px_rgba(37,99,235,0.3)]"
+              >
+                <ExternalLink className="w-3.5 h-3.5" />
+                <span>Demo</span>
+              </a>
+            )}
+          </div>
         </div>
       </div>
     </div>

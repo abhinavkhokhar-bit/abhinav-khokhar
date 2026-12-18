@@ -1,18 +1,28 @@
 import React from 'react';
 import { nowData } from '../data/now';
-import { Hammer, BookOpen, Compass, Clock } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { Clock } from 'lucide-react';
+import { motion, useReducedMotion } from 'framer-motion';
 
 export const Now: React.FC = () => {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
-    <section id="now" className="py-24 sm:py-32 px-4 sm:px-6 lg:px-8 bg-transparent relative border-t border-white/[0.06]">
+    <section id="now" className="py-28 sm:py-40 px-4 sm:px-6 lg:px-8 bg-transparent relative">
       <div className="max-w-7xl mx-auto">
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 pb-8 border-b border-white/[0.08]">
+        {/* Section Header: Open Desk Header */}
+        <motion.div
+          initial={shouldReduceMotion ? undefined : { opacity: 0, y: 16 }}
+          whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-40px' }}
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          className="flex flex-col md:flex-row md:items-end justify-between mb-20 pb-8 border-b border-white/[0.08]"
+        >
           <div>
             <div className="flex items-center gap-2 mb-3">
-              <span className="w-1.5 h-1.5 rounded-full bg-cobalt" />
-              <span className="text-xs font-mono tracking-widest text-[#9299A8] uppercase">CURRENT FOCUS</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-cobalt shadow-[0_0_6px_rgba(37,99,235,0.6)]" />
+              <span className="text-xs font-mono tracking-widest text-[#9299A8] uppercase">
+                ACTIVE DESK // CURRENT ATTENTION
+              </span>
             </div>
             <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white font-sans uppercase">
               NOW
@@ -23,36 +33,35 @@ export const Now: React.FC = () => {
             <Clock className="w-3.5 h-3.5 text-amber" />
             <span>STATUS: <span className="text-white/80">{nowData.lastUpdated}</span></span>
           </div>
-        </div>
+        </motion.div>
 
-        {/* 3 Columns: Building, Learning, Exploring */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {/* Column 1: Building */}
+        {/* Three Large Typographic Desk Areas (Open Canvas, Breathing Room, No UI Box Containers) */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-16 lg:gap-20">
+          {/* Desk Area 1: BUILDING */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-            className="liquid-glass-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between"
+            initial={shouldReduceMotion ? undefined : { opacity: 0, y: 20 }}
+            whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-40px' }}
+            transition={{ duration: 0.5, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
+            className="flex flex-col justify-between"
           >
             <div>
-              <div className="flex items-center gap-2.5 pb-4 mb-6 border-b border-white/10">
-                <div className="p-2 rounded-lg bg-cobalt/10 text-cobalt-electric border border-cobalt/20">
-                  <Hammer className="w-4 h-4" />
-                </div>
-                <h3 className="text-lg font-bold tracking-wider text-white uppercase">
+              <div className="mb-8">
+                <span className="text-xs font-mono text-cobalt-electric tracking-widest uppercase block mb-1">
+                  01 // SYSTEMS
+                </span>
+                <h3 className="text-2xl sm:text-3xl font-bold text-white tracking-tight uppercase font-sans">
                   {nowData.building.title}
                 </h3>
               </div>
 
-              <div className="space-y-6">
+              <div className="space-y-8">
                 {nowData.building.items.map((item, idx) => (
-                  <div key={idx} className="group">
-                    <h4 className="text-sm font-semibold text-white mb-1 flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-cobalt" />
-                      <span>{item.title}</span>
+                  <div key={idx}>
+                    <h4 className="text-base font-semibold text-white mb-2">
+                      {item.title}
                     </h4>
-                    <p className="text-xs sm:text-sm text-white/70 leading-relaxed font-sans pl-3 border-l border-white/10">
+                    <p className="text-sm text-[#9299A8] leading-relaxed font-sans">
                       {item.description}
                     </p>
                   </div>
@@ -60,37 +69,36 @@ export const Now: React.FC = () => {
               </div>
             </div>
 
-            <div className="mt-8 pt-4 border-t border-white/[0.06] text-[11px] font-mono text-white/40">
+            <div className="mt-12 pt-4 border-t border-white/[0.06] text-xs font-mono text-white/35">
               FOCUS: WORKING SYSTEMS
             </div>
           </motion.div>
 
-          {/* Column 2: Learning */}
+          {/* Desk Area 2: LEARNING */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-            className="liquid-glass-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between"
+            initial={shouldReduceMotion ? undefined : { opacity: 0, y: 20 }}
+            whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-40px' }}
+            transition={{ duration: 0.5, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+            className="flex flex-col justify-between"
           >
             <div>
-              <div className="flex items-center gap-2.5 pb-4 mb-6 border-b border-white/10">
-                <div className="p-2 rounded-lg bg-amber/10 text-amber border border-amber/20">
-                  <BookOpen className="w-4 h-4" />
-                </div>
-                <h3 className="text-lg font-bold tracking-wider text-white uppercase">
+              <div className="mb-8">
+                <span className="text-xs font-mono text-amber tracking-widest uppercase block mb-1">
+                  02 // STUDY
+                </span>
+                <h3 className="text-2xl sm:text-3xl font-bold text-white tracking-tight uppercase font-sans">
                   {nowData.learning.title}
                 </h3>
               </div>
 
-              <div className="space-y-6">
+              <div className="space-y-8">
                 {nowData.learning.items.map((item, idx) => (
-                  <div key={idx} className="group">
-                    <h4 className="text-sm font-semibold text-white mb-1 flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-amber" />
-                      <span>{item.title}</span>
+                  <div key={idx}>
+                    <h4 className="text-base font-semibold text-white mb-2">
+                      {item.title}
                     </h4>
-                    <p className="text-xs sm:text-sm text-white/70 leading-relaxed font-sans pl-3 border-l border-white/10">
+                    <p className="text-sm text-[#9299A8] leading-relaxed font-sans">
                       {item.description}
                     </p>
                   </div>
@@ -98,37 +106,36 @@ export const Now: React.FC = () => {
               </div>
             </div>
 
-            <div className="mt-8 pt-4 border-t border-white/[0.06] text-[11px] font-mono text-white/40">
+            <div className="mt-12 pt-4 border-t border-white/[0.06] text-xs font-mono text-white/35">
               FOCUS: FOUNDATIONAL RIGOR
             </div>
           </motion.div>
 
-          {/* Column 3: Exploring */}
+          {/* Desk Area 3: EXPLORING */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="liquid-glass-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between"
+            initial={shouldReduceMotion ? undefined : { opacity: 0, y: 20 }}
+            whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-40px' }}
+            transition={{ duration: 0.5, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
+            className="flex flex-col justify-between"
           >
             <div>
-              <div className="flex items-center gap-2.5 pb-4 mb-6 border-b border-white/10">
-                <div className="p-2 rounded-lg bg-cobalt/10 text-[#93C5FD] border border-cobalt/20">
-                  <Compass className="w-4 h-4" />
-                </div>
-                <h3 className="text-lg font-bold tracking-wider text-white uppercase">
+              <div className="mb-8">
+                <span className="text-xs font-mono text-[#93C5FD] tracking-widest uppercase block mb-1">
+                  03 // PERSPECTIVE
+                </span>
+                <h3 className="text-2xl sm:text-3xl font-bold text-white tracking-tight uppercase font-sans">
                   {nowData.exploring.title}
                 </h3>
               </div>
 
-              <div className="space-y-6">
+              <div className="space-y-8">
                 {nowData.exploring.items.map((item, idx) => (
-                  <div key={idx} className="group">
-                    <h4 className="text-sm font-semibold text-white mb-1 flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-cobalt" />
-                      <span>{item.title}</span>
+                  <div key={idx}>
+                    <h4 className="text-base font-semibold text-white mb-2">
+                      {item.title}
                     </h4>
-                    <p className="text-xs sm:text-sm text-white/70 leading-relaxed font-sans pl-3 border-l border-white/10">
+                    <p className="text-sm text-[#9299A8] leading-relaxed font-sans">
                       {item.description}
                     </p>
                   </div>
@@ -136,7 +143,7 @@ export const Now: React.FC = () => {
               </div>
             </div>
 
-            <div className="mt-8 pt-4 border-t border-white/[0.06] text-[11px] font-mono text-white/40">
+            <div className="mt-12 pt-4 border-t border-white/[0.06] text-xs font-mono text-white/35">
               FOCUS: PERSPECTIVE &amp; SYNTHESIS
             </div>
           </motion.div>

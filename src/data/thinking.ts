@@ -8,68 +8,68 @@ export interface ThinkingPillar {
 
 export const thinkingPillars: ThinkingPillar[] = [
   {
-    id: "psychology",
-    name: "PSYCHOLOGY",
-    subtitle: "How people think, decide and behave.",
+    id: "ai",
+    name: "AI SYSTEMS",
+    subtitle: "Grounded retrieval, tool use, and deterministic fallbacks.",
     description:
-      "Understanding incentives, cognitive habits, decision-making under uncertainty, and how human behavior shapes the way tools and systems are actually adopted in the real world.",
+      "Designing AI workflows where models synthesize and retrieve context while schemas, SQL queries, and verification layers enforce correctness.",
     themes: [
-      "Decision-Making & Judgment",
-      "Incentives & Motivation",
-      "Cognitive Biases & Mental Models",
-      "Human-Computer Collaboration"
+      "Semantic Vector Search",
+      "Schema-Validated Tool Use",
+      "Deterministic Fallbacks",
+      "Evidence Grounding"
     ]
   },
   {
-    id: "history",
-    name: "HISTORY",
-    subtitle: "How previous events shape the systems we live in today.",
+    id: "backend",
+    name: "BACKEND",
+    subtitle: "Memory-safe APIs, concurrency, and service boundaries.",
     description:
-      "Examining how technological transitions, institutional adaptations, and infrastructure developments evolved over time to gain perspective on contemporary technological changes.",
+      "Building reliable backend services in Rust and Python with explicit error handling, strict input validation, and clear tenant isolation.",
     themes: [
-      "Evolution of Technology & Infrastructure",
-      "Institutional Change & Adaptation",
-      "Historical Systems & Coordination",
-      "Patterns of Technological Diffusion"
+      "Rust (Axum) Gateways",
+      "Python (FastAPI) Services",
+      "API & Auth Boundaries",
+      "Predictable Failure Modes"
     ]
   },
   {
-    id: "finance",
-    name: "FINANCE",
-    subtitle: "Capital, incentives, markets and resource allocation.",
+    id: "fintech",
+    name: "FINTECH",
+    subtitle: "Reconciliation, auditability, and financial workflows.",
     description:
-      "Studying how capital flows, resource constraints, market mechanisms, and economic incentives determine which ideas and technologies become sustainable systems.",
+      "Exploring financial software engineering where precision, traceability, and deterministic calculation matter more than unverified automation.",
     themes: [
-      "Capital Allocation & Resource Constraints",
-      "Market Dynamics & Economic Incentives",
-      "Product Economics & Viability",
-      "Risk & Uncertainty"
+      "Ledger Reconciliation",
+      "Auditability & Provenance",
+      "Financial Data Pipelines",
+      "Risk-Aware Automation"
     ]
   },
   {
-    id: "geopolitics",
-    name: "GEOPOLITICS",
-    subtitle: "Power, countries, resources and changing business environments.",
+    id: "databases",
+    name: "DATABASES",
+    subtitle: "Hybrid SQL, native vector search, and Row-Level Security.",
     description:
-      "Looking at how geographic realities, global supply chains, international resources, and state policies create the physical and legal environments in which businesses and technology operate.",
+      "Treating the database as the source of truth—combining relational integrity, native vector indexing, and database-enforced multi-tenancy.",
     themes: [
-      "Global Supply Chains & Infrastructure",
-      "Resource Distribution & Energy",
-      "Regulatory Environments & Policy",
-      "Geographic & Technological Context"
+      "IBM Db2 Vector Search",
+      "PostgreSQL FORCE RLS",
+      "Forward-Only Migrations",
+      "Query Determinism"
     ]
   },
   {
-    id: "technology",
-    name: "TECHNOLOGY",
-    subtitle: "How new technologies change what is possible.",
+    id: "reliability",
+    name: "RELIABILITY",
+    subtitle: "Automated testing, security hygiene, and clean execution.",
     description:
-      "Exploring how advances in software architecture, computation, and artificial intelligence expand the boundaries of what can be designed, automated, and built.",
+      "Validating behavior with unit and integration tests, SSRF/PII boundaries, and reproducible build pipelines before shipping.",
     themes: [
-      "Software Architecture & Systems",
-      "Artificial Intelligence & Machine Learning",
-      "Interactive Tools & Interfaces",
-      "Computation as Leverage"
+      "Automated Test Suites",
+      "SSRF & Secret Hygiene",
+      "Type Safety & Linting",
+      "Reproducible Builds"
     ]
   }
 ];
@@ -82,27 +82,27 @@ export interface IntersectionPoint {
 
 export const sampleIntersections: IntersectionPoint[] = [
   {
-    disciplines: "Technology × Psychology",
-    title: "Tool Design & Cognitive Agency",
+    disciplines: "AI × Databases",
+    title: "Hybrid Vector Search + SQL",
     description:
-      "Software interfaces shape how their users reason. Designing effective AI tools requires understanding human attention, cognitive load, and how people interact with automated systems."
+      "Combining native database vector similarity with deterministic SQL queries keeps financial totals exact while enabling natural-language retrieval."
   },
   {
-    disciplines: "Technology × History",
-    title: "Technological Diffusion & Adaptation",
+    disciplines: "Backend × Security",
+    title: "Database-Enforced Multi-Tenancy",
     description:
-      "New capabilities rarely transform systems overnight. Studying how previous technologies took time to reshape institutions helps set realistic expectations for current AI transitions."
+      "Enforcing Row-Level Security and strict server-side validation ensures tenant isolation holds even if application-layer code changes."
   },
   {
-    disciplines: "Finance × Technology",
-    title: "Incentives & Sustainable Engineering",
+    disciplines: "FinTech × AI",
+    title: "Verifiable Financial Workflows",
     description:
-      "The survival of any technical architecture ultimately depends on economic sustainability, unit costs, and whether the value created justifies the capital invested."
+      "AI in financial systems should surface evidence, highlight mismatches, and fall back to deterministic rules when confidence is low."
   },
   {
-    disciplines: "Geopolitics × Technology",
-    title: "Physical Realities Behind Software",
+    disciplines: "Engineering × Reliability",
+    title: "Evidence Over Assumptions",
     description:
-      "Software relies on physical datacenters, energy grids, semiconductor manufacturing, and international trade lines, anchoring digital ideas to physical geography."
+      "Typed contracts, automated test suites, and explicit failure handling turn prototypes into dependable software."
   }
 ];

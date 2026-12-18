@@ -14,16 +14,18 @@ export interface SiteConfig {
 
 export const siteConfig: SiteConfig = {
   name: "ABHINAV KHOKHAR",
-  role: "Software · AI · Products · Ideas",
-  statement: "I build software, explore AI, and connect ideas across technology, business and the world.",
-  supportingIdentity: "AI · SOFTWARE · PRODUCTS · STARTUPS · IDEAS",
-  bio: "I am a BTech CSE student specializing in AI/ML, interested in building software, experimenting with AI, understanding products and businesses, and exploring ideas across technology and the wider world.",
+  role: "Aspiring Technology Entrepreneur & CS Student · AI Products & FinTech",
+  statement:
+    "Building technology. Creating businesses. Exploring the future of finance.",
+  supportingIdentity: "ENTREPRENEURSHIP · AI PRODUCTS · FINTECH · BACKEND SYSTEMS",
+  bio: "I'm a Computer Science student interested in building AI-powered products and technology businesses. I enjoy turning ideas into practical software, exploring business opportunities, and using technology to create real-world value.",
   socials: {
-    github: "https://github.com/abhinavkhokhar",
-    linkedin: "https://linkedin.com/in/abhinavkhokhar",
+    github: "https://github.com/abhinavkhokhar-bit",
+    linkedin: "https://www.linkedin.com/in/abhinav-khokhar-9694b3421/",
     email: "abhinavkhokhar.work@gmail.com",
   },
   navLinks: [
+    { name: "Achievement", href: "#achievement" },
     { name: "Work", href: "#work" },
     { name: "Thinking", href: "#thinking" },
     { name: "Now", href: "#now" },

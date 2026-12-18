@@ -39,7 +39,7 @@ export const experimentThemes: ExperimentTheme[] = [
     description:
       "Experimenting with methods to capture, structure, and connect notes, ideas, and decisions across projects over time.",
     inquiry:
-      "How do we design personal workspaces that facilitate long-term recall and synthesize cross-domain ideas?",
+      "How do we design personal workspaces that facilitate long-term recall and link project architectures with engineering decisions?",
     focusKeywords: ["Knowledge Graphs", "Information Retrieval", "Note Systems"]
   },
   {

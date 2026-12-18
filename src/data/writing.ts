@@ -19,14 +19,14 @@ export const writingEntries: WritingEntry[] = [
       "Examining how true software leverage comes from orthogonal, high-density primitives that compose simply, and how AI tooling shifts the builder's bottleneck from writing syntax to conceptual coherence."
   },
   {
-    id: "connecting-disciplines",
-    title: "Why Builders Should Study Economics and History",
-    category: "Thinking & Models",
+    id: "hybrid-vector-sql",
+    title: "Hybrid Vector Search and Deterministic SQL in FinTech",
+    category: "FinTech & Databases",
     status: "In Progress",
     summary:
-      "Why engineering judgment is sharpened when grounded in an understanding of human incentives, historical technological shifts, and capital allocation.",
+      "Combining native database vector similarity with deterministic SQL queries so financial figures remain exact while supporting natural-language retrieval.",
     inquiryPremise:
-      "Exploring how software systems operate within human institutions and market constraints, and why studying historical infrastructure transitions provides perspective on current AI shifts."
+      "Examining lessons from FinSight AI on pairing IBM Db2 VECTOR(384, FLOAT32) search with strict SQL reconciliation fallbacks."
   },
   {
     id: "interfaces-and-thought",

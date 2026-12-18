@@ -1,5 +1,6 @@
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
+import { Achievement } from './components/Achievement';
 import { SelectedWork } from './components/SelectedWork';
 import { HowIThink } from './components/HowIThink';
 import { IdeasExperiments } from './components/IdeasExperiments';
@@ -36,6 +37,7 @@ export function App() {
       {/* Main Content Sections */}
       <main className="relative z-10">
         <Hero />
+        <Achievement />
         <SelectedWork />
         <HowIThink />
         <IdeasExperiments />

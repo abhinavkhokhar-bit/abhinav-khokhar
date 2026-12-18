@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://abhinavkhokhar.com/sitemap.xml
+Sitemap: https://abhinavkhokhar-bit.github.io/sitemap.xml

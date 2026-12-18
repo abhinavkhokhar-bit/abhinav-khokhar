@@ -121,17 +121,34 @@ export const SiteAtmosphere: React.FC = () => {
       return { topPoints, botPoints, midPoints };
     };
 
-    // Interpolation of section-specific visual intensity
-    // Hierarchy: Hero (1.0) -> Work (0.85) -> Thinking (0.65) -> Ideas (0.72) -> Now (0.45) -> Writing (0.45) -> About (0.55) -> Connect (0.75)
+    // Smooth, continuous interpolation of visual atmosphere with scroll progress
+    // Creates rhythmic dynamic range without ever letting quiet sections become black voids:
+    // Hero (1.0) -> Work (0.55) -> Thinking (0.38) -> Ideas (0.40) -> Now (0.26, faint spatial structure) -> Writing (0.20, subtle cobalt depth) -> About (0.18, quiet dimmed room) -> Connect (0.78, cinematic finale)
+    const controlPoints: [number, number][] = [
+      [0.0, 1.0],
+      [0.18, 0.72],
+      [0.28, 0.55],
+      [0.40, 0.38],
+      [0.54, 0.40],
+      [0.68, 0.26],
+      [0.80, 0.20],
+      [0.88, 0.18],
+      [0.94, 0.48],
+      [1.0, 0.78],
+    ];
+
     const getIntensity = (s: number) => {
-      if (s < 0.12) return 1.0;
-      if (s < 0.28) return 1.0 - ((s - 0.12) / 0.16) * 0.15; // to 0.85
-      if (s < 0.44) return 0.85 - ((s - 0.28) / 0.16) * 0.20; // to 0.65
-      if (s < 0.58) return 0.65 + ((s - 0.44) / 0.14) * 0.07; // to 0.72
-      if (s < 0.70) return 0.72 - ((s - 0.58) / 0.12) * 0.27; // to 0.45
-      if (s < 0.82) return 0.45; // calm in Now & Writing
-      if (s < 0.92) return 0.45 + ((s - 0.82) / 0.10) * 0.10; // to 0.55 in About
-      return 0.55 + ((s - 0.92) / 0.08) * 0.20; // to 0.75 in Connect
+      const clampedS = Math.min(Math.max(s, 0), 1);
+      for (let i = 0; i < controlPoints.length - 1; i++) {
+        const [s0, v0] = controlPoints[i];
+        const [s1, v1] = controlPoints[i + 1];
+        if (clampedS >= s0 && clampedS <= s1) {
+          const t = (clampedS - s0) / (s1 - s0);
+          const smoothT = (1 - Math.cos(t * Math.PI)) / 2;
+          return v0 + (v1 - v0) * smoothT;
+        }
+      }
+      return 0.72;
     };
 
     const renderScene = (time: number, scroll: number) => {

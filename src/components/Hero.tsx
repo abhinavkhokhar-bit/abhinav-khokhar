@@ -1,20 +1,40 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { siteConfig } from '../data/siteConfig';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 
 export const Hero: React.FC = () => {
+  const shouldReduceMotion = useReducedMotion();
+  const heroRef = useRef<HTMLElement | null>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  });
+
+  // Controlled visual handoff transforms
+  // As user scrolls, the secondary elements fade out first, while the monumental name
+  // compresses slightly and recedes gracefully into the arrival of Selected Work
+  const nameScale = useTransform(scrollYProgress, [0, 0.85], [1, 0.94]);
+  const nameOpacity = useTransform(scrollYProgress, [0, 0.5, 0.85], [1, 0.85, 0.35]);
+  const nameY = useTransform(scrollYProgress, [0, 0.85], [0, -20]);
+
+  const subElementsOpacity = useTransform(scrollYProgress, [0, 0.45], [1, 0]);
+  const subElementsY = useTransform(scrollYProgress, [0, 0.45], [0, -15]);
+
   return (
     <section
+      ref={heroRef}
       id="hero"
-      className="relative min-h-[94svh] flex flex-col justify-center pt-32 pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden bg-transparent"
+      className="relative min-h-[96svh] flex flex-col justify-center pt-32 pb-24 px-4 sm:px-6 lg:px-8 overflow-hidden bg-transparent"
     >
-      {/* Main Hero Content */}
+      {/* Main Hero Content with smooth scroll handoff */}
       <div className="max-w-7xl mx-auto w-full relative z-10">
         <div className="flex flex-col items-start max-w-5xl">
           
           {/* Micro-label pill */}
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
+            style={shouldReduceMotion ? undefined : { opacity: subElementsOpacity, y: subElementsY }}
+            initial={shouldReduceMotion ? undefined : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full liquid-glass-pill text-[11px] font-mono tracking-widest text-[#9299A8] uppercase mb-8 border border-white/10"
@@ -23,12 +43,13 @@ export const Hero: React.FC = () => {
             <span>{siteConfig.supportingIdentity}</span>
           </motion.div>
 
-          {/* Colossal Typographic Name */}
+          {/* Colossal Typographic Name: Smooth Compression & Receding Handoff */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            style={shouldReduceMotion ? undefined : { scale: nameScale, opacity: nameOpacity, y: nameY }}
+            initial={shouldReduceMotion ? undefined : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-            className="mb-8 select-none"
+            className="mb-8 select-none origin-left"
           >
             <h1 className="text-[14vw] sm:text-[11vw] lg:text-[8.5rem] font-bold tracking-tightest leading-[0.88] text-[#F5F5F5] flex flex-col uppercase font-sans">
               <span className="inline-block hover:text-white/90 transition-colors drop-shadow-sm">
@@ -42,24 +63,27 @@ export const Hero: React.FC = () => {
 
           {/* Refined Positioning Statement */}
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            style={shouldReduceMotion ? undefined : { opacity: subElementsOpacity, y: subElementsY }}
+            initial={shouldReduceMotion ? undefined : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
             className="max-w-2xl mb-12"
           >
             <p className="text-xl sm:text-2xl md:text-3xl text-[#F5F5F5]/90 font-normal leading-snug tracking-tight font-sans">
-              I build <span className="text-white font-medium">software</span>, explore{' '}
-              <span className="text-white font-medium">AI</span>, and connect ideas across{' '}
-              <span className="editorial-serif italic text-white/95 text-[1.18em]">
-                technology, business
-              </span>{' '}
-              and the world.
+              <span className="text-white font-medium">Building technology.</span>{' '}
+              <span className="text-white font-medium">Creating businesses.</span>{' '}
+              Exploring the{' '}
+              <span className="editorial-serif italic text-white/95 text-[1.15em]">
+                future of finance
+              </span>
+              .
             </p>
           </motion.div>
 
           {/* Primary & Secondary Call to Actions */}
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
+            style={shouldReduceMotion ? undefined : { opacity: subElementsOpacity, y: subElementsY }}
+            initial={shouldReduceMotion ? undefined : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
             className="flex flex-wrap items-center gap-4 sm:gap-5"
@@ -83,6 +107,21 @@ export const Hero: React.FC = () => {
 
         </div>
       </div>
+
+      {/* Structural Convergence Transition into Selected Work */}
+      <motion.div
+        style={shouldReduceMotion ? undefined : { opacity: nameOpacity }}
+        className="absolute bottom-4 inset-x-0 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between pointer-events-none text-xs font-mono text-white/35"
+      >
+        <div className="flex items-center gap-2">
+          <span className="w-1.5 h-1.5 rounded-full bg-cobalt-electric animate-pulse" />
+          <span className="tracking-widest uppercase">TRANSITION // EXHIBITION INGRESS</span>
+        </div>
+        <div className="hidden sm:flex items-center gap-2">
+          <span className="tracking-widest uppercase">IBM DB2HACK 2026 · 7TH PLACE</span>
+          <span className="text-cobalt-electric">↓</span>
+        </div>
+      </motion.div>
     </section>
   );
 };

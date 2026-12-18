@@ -22,7 +22,7 @@ export const siteConfig: SiteConfig = {
   socials: {
     github: "https://github.com/abhinavkhokhar-bit",
     linkedin: "https://www.linkedin.com/in/abhinav-khokhar-9694b3421/",
-    email: "abhinavkhokhar.work@gmail.com",
+    email: "abhinavsinghkhokhar123@gmail.com",
   },
   navLinks: [
     { name: "Achievement", href: "#achievement" },
